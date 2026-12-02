@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Граф переправы</title>
+  <style>
+    body { margin: 0; background: #eef4fa; color: #172b45; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 1020px; margin: auto; padding: 28px 20px; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); }
+    .diagram { overflow-x: auto; background: #fff; border: 1px solid #bccde0; border-radius: 18px; }
+    svg { display: block; width: 100%; min-width: 785px; }
+    line { stroke: #6885a3; stroke-width: 3; }
+    text { text-anchor: middle; fill: #243e5b; }
+    .labels { font-size: 16px; }
+    rect { fill: #e7f2ff; stroke: #426e9d; stroke-width: 1.5; }
+    .endpoint rect { fill: #165852; stroke: #165852; }
+    .endpoint text { fill: #fff; }
+    .node, .endpoint { font: bold 17px ui-monospace, monospace; }
+    summary { cursor: pointer; font-weight: 650; }
+    details { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Граф переправы</h1>
+    <p><strong>0000</strong> — старт, <strong>1111</strong> — цель. Цифры показывают берег фермера, волка, козы и капусты по порядку. 0 — левый берег, 1 — правый.</p>
+    <p>Каждая линия работает в обе стороны. Подпись показывает, кого везёт фермер. «Один» означает переправу без пассажира.</p>
+    <div class="diagram" tabindex="0" role="region" aria-label="Схема переправы с горизонтальной прокруткой">
+      <svg viewBox="0 45 1005 320" role="img" aria-labelledby="graph-title graph-description">
+        <title id="graph-title">Граф из десяти состояний и десяти двусторонних переходов</title>
+        <desc id="graph-description">После 0010 дорога расходится на две ветви, которые снова соединяются в 1101. Полный список переходов приведён под рисунком.</desc>
+      <line x1="65" y1="205" x2="190" y2="205"/>
+      <line x1="190" y1="205" x2="315" y2="205"/>
+      <line x1="315" y1="205" x2="440" y2="95"/>
+      <line x1="440" y1="95" x2="565" y2="95"/>
+      <line x1="565" y1="95" x2="690" y2="205"/>
+      <line x1="315" y1="205" x2="440" y2="315"/>
+      <line x1="440" y1="315" x2="565" y2="315"/>
+      <line x1="565" y1="315" x2="690" y2="205"/>
+      <line x1="690" y1="205" x2="815" y2="205"/>
+      <line x1="815" y1="205" x2="940" y2="205"/>
+        <g class="labels">
+      <text x="127" y="183">Коза</text>
+      <text x="252" y="183">Один</text>
+      <text x="363" y="132">Волк</text>
+      <text x="502" y="73">Коза</text>
+      <text x="642" y="132">Капуста</text>
+      <text x="363" y="287">Капуста</text>
+      <text x="502" y="293">Коза</text>
+      <text x="642" y="287">Волк</text>
+      <text x="752" y="183">Один</text>
+      <text x="877" y="183">Коза</text>
+        </g>
+      <g class="endpoint" transform="translate(65 205)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">0000</text></g>
+      <g class="node" transform="translate(190 205)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">1010</text></g>
+      <g class="node" transform="translate(315 205)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">0010</text></g>
+      <g class="node" transform="translate(440 95)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">1110</text></g>
+      <g class="node" transform="translate(565 95)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">0100</text></g>
+      <g class="node" transform="translate(440 315)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">1011</text></g>
+      <g class="node" transform="translate(565 315)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">0001</text></g>
+      <g class="node" transform="translate(690 205)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">1101</text></g>
+      <g class="node" transform="translate(815 205)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">0101</text></g>
+      <g class="endpoint" transform="translate(940 205)"><rect x="-32" y="-17" width="64" height="34" rx="10"/><text y="5">1111</text></g>
+      </svg>
+    </div>
+    <details>
+      <summary>Все 10 переходов списком</summary>
+      <ul>
+      <li><code>0000 ↔ 1010</code> — коза</li>
+      <li><code>1010 ↔ 0010</code> — один (пассажиров нет)</li>
+      <li><code>0010 ↔ 1110</code> — волк</li>
+      <li><code>1110 ↔ 0100</code> — коза</li>
+      <li><code>0100 ↔ 1101</code> — капуста</li>
+      <li><code>0010 ↔ 1011</code> — капуста</li>
+      <li><code>1011 ↔ 0001</code> — коза</li>
+      <li><code>0001 ↔ 1101</code> — волк</li>
+      <li><code>1101 ↔ 0101</code> — один (пассажиров нет)</li>
+      <li><code>0101 ↔ 1111</code> — коза</li>
+      </ul>
+    </details>
+  </main>
+</body>
+</html>
